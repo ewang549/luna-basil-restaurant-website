@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- ============================================================= -->
+<!--  SEO + SOCIAL  →  edit the text below for each restaurant      -->
+<!-- ============================================================= -->
+<title>Luna &amp; Basil · Modern Italian Kitchen &amp; Wine Bar</title>
+<meta name="description" content="Luna &amp; Basil is a warm, locally-owned Italian kitchen serving fresh handmade pasta, wood-fired plates, and natural wine. Reserve a table or order online tonight." />
+<meta name="keywords" content="Italian restaurant, fresh pasta, wine bar, reservations, local restaurant, date night dinner" />
+<link rel="canonical" href="https://www.example.com/" />
+
+<!-- Open Graph / social sharing -->
+<meta property="og:type" content="restaurant" />
+<meta property="og:title" content="Luna &amp; Basil · Modern Italian Kitchen" />
+<meta property="og:description" content="Fresh pasta made daily. Locally sourced. Perfect for date nights and family dinners." />
+<meta property="og:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80" />
+
+<!-- Fonts: Fraunces (display) + Manrope (body). Swap here to rebrand. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<!-- ============================================================= -->
+<!--  LOCAL BUSINESS STRUCTURED DATA (helps Google show you)        -->
+<!--  Edit names/address/phone to match the real restaurant.       -->
+<!-- ============================================================= -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Luna & Basil",
+  "servesCuisine": "Italian",
+  "priceRange": "$$",
+  "telephone": "+1-555-238-1090",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "214 Maple Avenue",
+    "addressLocality": "Riverton",
+    "addressRegion": "OR",
+    "postalCode": "97045",
+    "addressCountry": "US"
+  },
+  "openingHours": ["Tu-Th 16:00-22:00", "Fr-Sa 16:00-23:00", "Su 16:00-21:00"],
+  "url": "https://www.example.com/",
+  "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "612"
+  }
+}
+</script>
+
+<style>
+/* ===================================================================
+   THEME TOKENS
+   The JS config (RESTAURANT.colors) overrides these on load, so you
+   can recolor the whole site from one object. These are the fallbacks.
+   =================================================================== */
+:root{
+  --bg:        #fbf6ee;   /* warm cream page background */
+  --surface:   #ffffff;   /* cards / panels */
+  --ink:       #241f1b;   /* primary text (warm near-black) */
+  --ink-soft:  #6c625a;   /* secondary text */
+  --primary:   #1f4d3f;   /* deep basil green (brand) */
+  --primary-d: #163a2f;   /* darker green */
+  --accent:    #c4612b;   /* warm terracotta (CTAs) */
+  --accent-d:  #a94d1e;
+  --gold:      #c9a24a;   /* luna gold (stars, accents) */
+  --line:      #ece2d3;   /* hairline borders */
+  --shadow:    32px 32px 64px rgba(40,30,20,.10);
+  --radius:    22px;
+  --radius-sm: 14px;
+  --maxw:      1180px;
+  --ease:      cubic-bezier(.21,.78,.36,1);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Manrope',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;line-height:1.08;font-weight:600;letter-spacing:-.01em}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+section{position:relative}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.eyebrow{
+  font-family:'Manrope';font-weight:700;font-size:.74rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:.55rem;
+}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--accent);display:inline-block}
+.lead{color:var(--ink-soft);font-size:1.06rem;max-width:54ch}
+
+/* ---------- Buttons ---------- */
+.btn{
+  font-family:'Manrope';font-weight:700;font-size:.95rem;border:none;cursor:pointer;
+  padding:1rem 1.8rem;border-radius:100px;display:inline-flex;align-items:center;gap:.55rem;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s;
+  text-align:center;
+}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 12px 26px -10px var(--accent)}
+.btn-primary:hover{background:var(--accent-d);transform:translateY(-3px);box-shadow:0 20px 34px -12px var(--accent)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--bg);transform:translateY(-3px)}
+.btn-light{background:#fff;color:var(--primary-d)}
+.btn-light:hover{transform:translateY(-3px);box-shadow:0 18px 30px -12px rgba(0,0,0,.4)}
+.btn-outline-light{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.55);backdrop-filter:blur(4px)}
+.btn-outline-light:hover{background:rgba(255,255,255,.18);transform:translateY(-3px)}
+
+/* ---------- Announcement bar ---------- */
+.announce{
+  background:var(--primary-d);color:#f6efe2;font-size:.86rem;font-weight:600;
+  letter-spacing:.01em;text-align:center;padding:.6rem 1rem;position:relative;z-index:60;
+}
+.announce b{color:var(--gold)}
+.announce a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Header / nav ---------- */
+header.nav{
+  position:sticky;top:0;z-index:50;transition:background .4s,box-shadow .4s,padding .4s;
+  padding:1.1rem 0;
+}
+header.nav.scrolled{background:rgba(251,246,238,.88);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line);padding:.6rem 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font-family:'Fraunces';font-weight:600;font-size:1.5rem;letter-spacing:-.02em;display:flex;align-items:center;gap:.5rem}
+.brand .dot{color:var(--gold)}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{font-weight:600;font-size:.93rem;position:relative;color:var(--ink)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--accent);transition:width .3s var(--ease)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;gap:.7rem;align-items:center}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.burger span{width:26px;height:2px;background:var(--ink);transition:.3s}
+
+/* mobile drawer */
+.drawer{position:fixed;inset:0;background:var(--primary-d);color:#f6efe2;z-index:70;transform:translateY(-100%);transition:transform .5s var(--ease);display:flex;flex-direction:column;justify-content:center;padding:2rem;gap:1.3rem}
+.drawer.open{transform:translateY(0)}
+.drawer a{font-family:'Fraunces';font-size:2rem;font-weight:500}
+.drawer .close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:#f6efe2;font-size:2rem;cursor:pointer}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:92vh;display:flex;align-items:flex-end;padding-bottom:5rem;color:#fff;
+  /* gradient layered over photo → never looks broken if the photo fails to load */
+  background:
+    linear-gradient(180deg,rgba(22,20,16,.15) 0%,rgba(22,20,16,.35) 45%,rgba(20,18,14,.82) 100%),
+    radial-gradient(120% 80% at 70% 10%,rgba(201,162,74,.25),transparent 60%),
+    #2a2218;
+  background-size:cover;background-position:center;
+}
+.hero-grid{display:grid;grid-template-columns:1.4fr .9fr;gap:2rem;align-items:end;width:100%}
+.hero h1{font-size:clamp(2.8rem,6.5vw,5.4rem);font-weight:600;letter-spacing:-.02em;text-shadow:0 2px 30px rgba(0,0,0,.3)}
+.hero .tagline{font-family:'Fraunces';font-style:italic;font-weight:400;font-size:clamp(1.1rem,2.2vw,1.5rem);color:#f3e7cf;margin:.4rem 0 1.4rem;max-width:30ch}
+.hero-ctas{display:flex;gap:.9rem;flex-wrap:wrap}
+.hero-meta{display:flex;flex-direction:column;gap:.9rem;padding-bottom:.4rem}
+.hero-chip{background:rgba(255,255,255,.10);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:.85rem 1.1rem;display:flex;align-items:center;gap:.8rem;font-size:.9rem}
+.hero-chip .big{font-family:'Fraunces';font-size:1.5rem;font-weight:600;line-height:1}
+.hero-chip .stars{color:var(--gold);letter-spacing:1px}
+.scroll-hint{position:absolute;left:50%;bottom:1.4rem;transform:translateX(-50%);color:#fff;opacity:.7;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.scroll-hint::after{content:"";width:1px;height:34px;background:linear-gradient(#fff,transparent);animation:drop 1.8s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- Trust bar ---------- */
+.trust{background:var(--surface);border-bottom:1px solid var(--line)}
+.trust-inner{display:flex;justify-content:space-between;gap:1rem;padding:1.6rem 0;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:.7rem;flex:1;min-width:200px;justify-content:center}
+.trust-item .ic{font-size:1.4rem}
+.trust-item b{font-family:'Fraunces';font-size:1.15rem;display:block;line-height:1.1}
+.trust-item small{color:var(--ink-soft);font-size:.82rem}
+
+/* ---------- Section shells ---------- */
+.sec{padding:6rem 0}
+.sec-head{max-width:60ch;margin-bottom:3rem}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3.1rem);margin:.7rem 0 .8rem}
+.center{margin-left:auto;margin-right:auto;text-align:center}
+.center .eyebrow{justify-content:center}
+.center .lead{margin-left:auto;margin-right:auto}
+
+/* ---------- About ---------- */
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:4rem;align-items:center}
+.about-photos{position:relative}
+.ph{border-radius:var(--radius);background-size:cover;background-position:center;box-shadow:var(--shadow)}
+.about-photos .ph-main{height:440px}
+.about-photos .ph-float{position:absolute;width:200px;height:200px;right:-26px;bottom:-34px;border:8px solid var(--bg)}
+.stat-row{display:flex;gap:2.4rem;margin-top:1.8rem;flex-wrap:wrap}
+.stat b{font-family:'Fraunces';font-size:2.1rem;display:block;color:var(--primary);line-height:1}
+.stat small{color:var(--ink-soft)}
+.sign{font-family:'Fraunces';font-style:italic;font-size:1.4rem;color:var(--primary);margin-top:1.4rem}
+
+/* ---------- Featured dishes ---------- */
+.featured{background:linear-gradient(180deg,var(--bg),#f4ead9)}
+.dish-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.dish{background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 40px -28px rgba(40,30,20,.45);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.dish:hover{transform:translateY(-8px);box-shadow:0 36px 60px -30px rgba(40,30,20,.5)}
+.dish-img{height:210px;background-size:cover;background-position:center;position:relative}
+.dish-body{padding:1.4rem 1.4rem 1.6rem}
+.dish-body h3{font-size:1.35rem;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.dish-body .price{font-family:'Manrope';font-weight:700;color:var(--accent);font-size:1.05rem;white-space:nowrap}
+.dish-body p{color:var(--ink-soft);font-size:.93rem;margin-top:.45rem}
+
+/* badges */
+.badges{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.9rem}
+.badge{font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.28rem .6rem;border-radius:100px;display:inline-flex;align-items:center;gap:.3rem}
+.badge-popular{background:#fbe9d8;color:var(--accent-d)}
+.badge-vegan{background:#e3f0e3;color:#2f6b3a}
+.badge-spicy{background:#fbe0db;color:#b23b2b}
+.badge-gf{background:#eee7d6;color:#8a6d2f}
+.badge-new{background:#e7eef5;color:#2f5a86}
+.badge-float{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);backdrop-filter:blur(4px)}
+
+/* ---------- Today's special ---------- */
+.special{background:var(--primary-d);color:#f6efe2;border-radius:var(--radius);overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.special-img{min-height:320px;background-size:cover;background-position:center}
+.special-body{padding:3rem}
+.special-body h3{color:#fff;font-size:2.1rem;margin:.6rem 0 .6rem}
+.special .tag{color:var(--gold)}
+.special-body .price{font-family:'Fraunces';font-size:1.6rem;color:var(--gold);margin:.4rem 0 1.2rem}
+
+/* ---------- Full menu ---------- */
+.menu-tabs{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.6rem}
+.menu-tab{font-weight:700;font-size:.9rem;padding:.6rem 1.2rem;border-radius:100px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;transition:.3s}
+.menu-tab.active,.menu-tab:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.menu-cat{margin-bottom:3rem}
+.menu-cat h3{font-size:1.7rem;color:var(--primary);margin-bottom:.3rem;display:flex;align-items:center;gap:.8rem}
+.menu-cat h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 3rem}
+.menu-item{padding:1rem 0;border-bottom:1px dashed var(--line)}
+.menu-item .row{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.menu-item .name{font-family:'Fraunces';font-size:1.15rem;font-weight:600}
+.menu-item .dots{flex:1;border-bottom:1.5px dotted #d8cab3;transform:translateY(-4px);margin:0 .3rem}
+.menu-item .price{font-weight:700;color:var(--accent)}
+.menu-item .desc{color:var(--ink-soft);font-size:.9rem;margin-top:.2rem}
+
+/* ---------- Gallery ---------- */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+.gallery .g{border-radius:18px;background-size:cover;background-position:center;overflow:hidden;transition:transform .5s var(--ease),filter .5s;filter:saturate(1.02)}
+.gallery .g:hover{transform:scale(1.03);filter:saturate(1.2)}
+.gallery .tall{grid-row:span 2}
+.gallery .wide{grid-column:span 2}
+
+/* ---------- Reviews ---------- */
+.reviews{background:linear-gradient(180deg,#f4ead9,var(--bg))}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.review{background:var(--surface);border-radius:var(--radius);padding:2rem;box-shadow:0 14px 36px -28px rgba(40,30,20,.5);position:relative}
+.review .stars{color:var(--gold);letter-spacing:2px;font-size:1.05rem}
+.review p{font-family:'Fraunces';font-style:italic;font-size:1.1rem;margin:.8rem 0 1.2rem;line-height:1.5}
+.review .who{display:flex;align-items:center;gap:.8rem}
+.review .av{width:42px;height:42px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Fraunces'}
+.review .who b{display:block;font-size:.95rem}
+.review .who small{color:var(--ink-soft)}
+.google-pill{display:inline-flex;align-items:center;gap:.6rem;background:var(--surface);border:1px solid var(--line);padding:.7rem 1.2rem;border-radius:100px;box-shadow:var(--shadow);margin-top:2rem}
+.google-pill b{font-family:'Fraunces';font-size:1.2rem}
+
+/* ---------- Chef spotlight ---------- */
+.chef{background:var(--ink);color:#f6efe2}
+.chef-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:3.5rem;align-items:center}
+.chef-img{height:480px;border-radius:var(--radius);background-size:cover;background-position:center}
+.chef h2{color:#fff;font-size:clamp(2rem,4vw,3rem)}
+.chef blockquote{font-family:'Fraunces';font-style:italic;font-size:1.5rem;color:#f3e7cf;border-left:3px solid var(--gold);padding-left:1.4rem;margin:1.4rem 0}
+.chef .lead{color:#cdbfae}
+
+/* ---------- Reservation + Order ---------- */
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:var(--surface)}
+.book-aside{background:var(--primary);color:#f3eee2;padding:3rem;background-image:linear-gradient(160deg,rgba(31,77,63,.9),rgba(22,58,47,.96)),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80');background-size:cover}
+.book-aside h2{color:#fff;font-size:2.2rem}
+.book-aside ul{list-style:none;margin-top:1.6rem;display:flex;flex-direction:column;gap:.9rem}
+.book-aside li{display:flex;gap:.7rem;align-items:flex-start;font-size:.96rem;color:#e9e2d4}
+.book-aside li b{color:var(--gold)}
+.form{padding:3rem;display:grid;gap:1.1rem}
+.field{display:flex;flex-direction:column;gap:.35rem}
+.field label{font-size:.82rem;font-weight:700;letter-spacing:.02em}
+.field input,.field select,.field textarea{
+  font-family:'Manrope';font-size:.98rem;padding:.85rem 1rem;border:1.5px solid var(--line);
+  border-radius:var(--radius-sm);background:var(--bg);color:var(--ink);transition:border .25s,box-shadow .25s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(31,77,63,.12)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-note{font-size:.8rem;color:var(--ink-soft);text-align:center}
+.form-ok{background:#e3f0e3;color:#2f6b3a;padding:1rem;border-radius:var(--radius-sm);font-weight:600;text-align:center;display:none}
+
+.order-cta{background:linear-gradient(135deg,var(--accent),var(--accent-d));color:#fff;border-radius:var(--radius);padding:3.4rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;box-shadow:0 30px 60px -30px var(--accent)}
+.order-cta h2{color:#fff;font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.order-cta p{color:#ffe9da;max-width:46ch;margin-top:.4rem}
+
+/* ---------- Private events ---------- */
+.events-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.events-card{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.events-card .ph{height:230px}
+.events-list{display:flex;flex-direction:column;gap:1rem;margin-top:1.4rem}
+.events-list .e{display:flex;gap:.9rem;align-items:flex-start;padding:1rem;background:var(--surface);border-radius:var(--radius-sm);border:1px solid var(--line)}
+.events-list .e .ic{font-size:1.4rem}
+.events-list .e b{display:block}
+.events-list .e small{color:var(--ink-soft)}
+
+/* ---------- Hours + location ---------- */
+.loc-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:2.5rem}
+.hours-card{background:var(--surface);border-radius:var(--radius);padding:2.2rem;box-shadow:var(--shadow)}
+.hours-row{display:flex;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid var(--line);font-size:.96rem}
+.hours-row.today{font-weight:700;color:var(--primary)}
+.hours-row .open{color:#2f6b3a;font-weight:700;font-size:.78rem}
+.info-block{margin-top:1.6rem;display:flex;flex-direction:column;gap:.7rem;font-size:.96rem}
+.info-block a{display:flex;gap:.7rem;align-items:center}
+.info-block .ic{color:var(--accent);font-size:1.1rem;width:1.4rem;text-align:center}
+.map{border-radius:var(--radius);overflow:hidden;min-height:430px;position:relative;box-shadow:var(--shadow);
+  background:linear-gradient(135deg,#e8eee6,#d8e3da);
+  background-image:linear-gradient(135deg,rgba(31,77,63,.06),rgba(31,77,63,.02)),
+    repeating-linear-gradient(0deg,transparent,transparent 38px,rgba(31,77,63,.07) 39px),
+    repeating-linear-gradient(90deg,transparent,transparent 38px,rgba(31,77,63,.07) 39px);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.6rem;color:var(--primary);text-align:center;padding:2rem}
+.map .pin{font-size:2.6rem;animation:bob 2.4s var(--ease) infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.map small{color:var(--ink-soft);max-width:34ch}
+
+/* ---------- FAQ ---------- */
+.faq-list{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:.8rem}
+.faq{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
+.faq button{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:1.3rem 1.5rem;font-family:'Fraunces';font-size:1.15rem;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq .plus{transition:transform .35s var(--ease);color:var(--accent);font-size:1.5rem;flex-shrink:0}
+.faq.open .plus{transform:rotate(45deg)}
+.faq .ans{max-height:0;overflow:hidden;transition:max-height .4s var(--ease);color:var(--ink-soft)}
+.faq .ans p{padding:0 1.5rem 1.4rem}
+
+/* ---------- Footer ---------- */
+footer{background:var(--primary-d);color:#d9d0c0;padding:4.5rem 0 2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:2.5rem}
+footer h4{color:#fff;font-size:1.05rem;margin-bottom:1rem;font-family:'Manrope';font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.82rem}
+footer .brand{color:#fff;font-size:1.6rem;margin-bottom:.6rem}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;font-size:.93rem}
+footer a:hover{color:var(--gold)}
+.news{display:flex;gap:.5rem;margin-top:.8rem}
+.news input{flex:1;padding:.75rem .9rem;border-radius:100px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff}
+.news input::placeholder{color:#b7ab98}
+.news button{padding:.75rem 1.2rem;border-radius:100px;border:none;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}
+.socials{display:flex;gap:.7rem;margin-top:1rem}
+.socials a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;transition:.3s}
+.socials a:hover{background:var(--gold);color:var(--primary-d);border-color:var(--gold)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:3rem;padding-top:1.6rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#a99d8b}
+
+/* ---------- Sticky mobile CTA ---------- */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;gap:.6rem;padding:.7rem;background:rgba(251,246,238,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -8px 24px -16px rgba(0,0,0,.3)}
+.sticky-cta .btn{flex:1;justify-content:center;padding:.9rem}
+
+/* ---------- Entrance animation ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation:none!important;scroll-behavior:auto!important}
+}
+
+/* ===================================================================
+   RESPONSIVE
+   =================================================================== */
+@media(max-width:980px){
+  .hero-grid,.about-grid,.chef-grid,.book-grid,.events-grid,.loc-grid,.special{grid-template-columns:1fr}
+  .dish-grid,.review-grid{grid-template-columns:1fr 1fr}
+  .about-photos .ph-float{display:none}
+  .special-img{min-height:240px}
+  .chef-img{height:340px}
+}
+@media(max-width:760px){
+  .nav-links{display:none}
+  .nav-cta .btn-ghost{display:none}
+  .burger{display:flex}
+  .sec{padding:4rem 0}
+  .hero{min-height:88vh;padding-bottom:6.5rem}
+  .dish-grid,.review-grid,.menu-list,.foot-grid,.events-card{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .gallery .wide{grid-column:span 2}
+  .form,.book-aside,.special-body{padding:2rem}
+  .order-cta{padding:2.2rem}
+  .sticky-cta{display:flex}
+  body{padding-bottom:4.5rem}
+  .field-row{grid-template-columns:1fr}
+  .trust-item{min-width:45%}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== ANNOUNCEMENT BAR ===== -->
+<div class="announce" id="announce"></div>
+
+<!-- ===== HEADER / NAV ===== -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" id="brandNav"></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#book" class="btn btn-ghost">Reserve</a>
+      <a href="#order" class="btn btn-primary">Order Online</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- mobile drawer -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <button class="close" id="drawerClose" aria-label="Close menu">×</button>
+  <a href="#about">About</a>
+  <a href="#menu">Menu</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#visit">Visit</a>
+  <a href="#book" class="btn btn-light" style="margin-top:1rem;justify-content:center">Reserve a Table</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <span class="scroll-hint">Scroll</span>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow reveal" id="heroEyebrow"></span>
+        <h1 class="reveal" id="heroTitle" style="transition-delay:.1s"></h1>
+        <p class="tagline reveal" id="heroTagline" style="transition-delay:.2s"></p>
+        <div class="hero-ctas reveal" style="transition-delay:.3s">
+          <a href="#menu" class="btn btn-light">View Menu</a>
+          <a href="#book" class="btn btn-outline-light">Reserve a Table</a>
+        </div>
+      </div>
+      <div class="hero-meta reveal" style="transition-delay:.4s">
+        <div class="hero-chip"><span class="big" id="heroRating"></span><span><span class="stars">★★★★★</span><br><small id="heroReviews"></small></span></div>
+        <div class="hero-chip"><span style="font-size:1.4rem">🍝</span><span id="heroBlurb1"></span></div>
+        <div class="hero-chip"><span style="font-size:1.4rem">🕯️</span><span id="heroBlurb2"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST BAR ===== -->
+<div class="trust">
+  <div class="wrap trust-inner" id="trustBar"></div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section class="sec" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photos reveal">
+      <div class="ph ph-main" id="aboutPhoto1"></div>
+      <div class="ph ph-float" id="aboutPhoto2"></div>
+    </div>
+    <div class="reveal" style="transition-delay:.1s">
+      <span class="eyebrow">Our Story</span>
+      <h2 id="aboutTitle"></h2>
+      <p class="lead" id="aboutBody"></p>
+      <div class="stat-row" id="aboutStats"></div>
+      <p class="sign" id="aboutSign"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURED DISHES ===== -->
+<section class="sec featured" id="featured">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Guest Favorites</span>
+      <h2>Dishes people drive across town for</h2>
+      <p class="lead">Hand-picked best-sellers, made fresh daily with locally sourced ingredients.</p>
+    </div>
+    <div class="dish-grid" id="featuredGrid"></div>
+  </div>
+</section>
+
+<!-- ===== TODAY'S SPECIAL ===== -->
+<section class="sec" style="padding-top:0" id="todaysSpecial">
+  <div class="wrap">
+    <div class="special reveal">
+      <div class="special-img" id="specialImg"></div>
+      <div class="special-body">
+        <span class="eyebrow tag">Today&rsquo;s Special</span>
+        <h3 id="specialName"></h3>
+        <p id="specialDesc" style="color:#d9d0c0"></p>
+        <div class="price" id="specialPrice"></div>
+        <a href="#book" class="btn btn-light">Reserve to try it</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FULL MENU ===== -->
+<section class="sec" id="menu">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">The Menu</span>
+      <h2>Crafted with care, priced with honesty</h2>
+      <p class="lead">Seasonal plates and timeless classics. Ask your server about tonight&rsquo;s off-menu specials.</p>
+    </div>
+    <div class="menu-tabs reveal" id="menuTabs"></div>
+    <div id="menuBody"></div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="sec" id="gallery" style="background:#f4ead9">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">The Atmosphere</span>
+      <h2>A room made for lingering</h2>
+      <p class="lead">Warm light, good wine, and plates worth photographing.</p>
+    </div>
+    <div class="gallery reveal" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="sec reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Loved Locally</span>
+      <h2>Don&rsquo;t take our word for it</h2>
+    </div>
+    <div class="review-grid" id="reviewGrid"></div>
+    <div class="center"><span class="google-pill reveal"><span style="font-weight:700">G</span> <b id="googleRating"></b> <span class="stars" style="color:var(--gold)">★★★★★</span> <span id="googleCount" style="color:var(--ink-soft);font-size:.9rem"></span></span></div>
+  </div>
+</section>
+
+<!-- ===== CHEF SPOTLIGHT ===== -->
+<section class="sec chef" id="chef">
+  <div class="wrap chef-grid">
+    <div class="chef-img reveal" id="chefImg"></div>
+    <div class="reveal" style="transition-delay:.1s">
+      <span class="eyebrow">Meet the Chef</span>
+      <h2 id="chefName"></h2>
+      <blockquote id="chefQuote"></blockquote>
+      <p class="lead" id="chefBio"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESERVATION ===== -->
+<section class="sec" id="book">
+  <div class="wrap">
+    <div class="book-grid reveal">
+      <div class="book-aside">
+        <span class="eyebrow" style="color:var(--gold)">Reservations</span>
+        <h2>Save your table</h2>
+        <p style="color:#e9e2d4;margin-top:.6rem">Booking takes less than a minute. We&rsquo;ll confirm by text right away.</p>
+        <ul id="bookPerks"></ul>
+      </div>
+      <form class="form" id="resForm" novalidate>
+        <div class="field-row">
+          <div class="field"><label for="rname">Name</label><input id="rname" name="name" type="text" required autocomplete="name" placeholder="Your name" /></div>
+          <div class="field"><label for="rphone">Phone</label><input id="rphone" name="phone" type="tel" required autocomplete="tel" placeholder="(555) 000-0000" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="rdate">Date</label><input id="rdate" name="date" type="date" required /></div>
+          <div class="field"><label for="rtime">Time</label><select id="rtime" name="time" required></select></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="rparty">Party size</label><select id="rparty" name="party" required></select></div>
+          <div class="field"><label for="remail">Email</label><input id="remail" name="email" type="email" autocomplete="email" placeholder="you@email.com" /></div>
+        </div>
+        <div class="field"><label for="rnotes">Special requests <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></label><textarea id="rnotes" name="notes" rows="2" placeholder="Anniversary, dietary needs, high chair…"></textarea></div>
+        <button type="submit" class="btn btn-primary" style="justify-content:center">Request Reservation</button>
+        <p class="form-note">No deposit required · Free cancellation up to 2 hours before</p>
+        <div class="form-ok" id="resOk">🎉 Thank you! Your request has been received — we&rsquo;ll text you a confirmation shortly.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ONLINE ORDER CTA ===== -->
+<section class="sec" style="padding-top:0" id="order">
+  <div class="wrap">
+    <div class="order-cta reveal">
+      <div>
+        <span class="eyebrow" style="color:#ffe1cf">Skip the wait</span>
+        <h2>Craving it now? Order online.</h2>
+        <p>Pickup &amp; local delivery. Your favorites, packaged to travel perfectly — ready in about 25 minutes.</p>
+      </div>
+      <a href="#book" class="btn btn-light" style="font-size:1.05rem;padding:1.1rem 2rem" id="orderBtn">Start Your Order →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRIVATE EVENTS / CATERING ===== -->
+<section class="sec" id="events" style="background:#f4ead9">
+  <div class="wrap events-grid">
+    <div class="reveal">
+      <span class="eyebrow">Private Events &amp; Catering</span>
+      <h2 id="eventsTitle"></h2>
+      <p class="lead" id="eventsBody"></p>
+      <div class="events-list" id="eventsList"></div>
+      <a href="#book" class="btn btn-primary" style="margin-top:1.6rem">Inquire About Events</a>
+    </div>
+    <div class="events-card reveal" style="transition-delay:.1s">
+      <div class="ph" id="eventsPhoto1"></div>
+      <div class="ph" id="eventsPhoto2" style="margin-top:2rem"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOURS + LOCATION ===== -->
+<section class="sec" id="visit">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Find Us</span>
+      <h2>Hours &amp; location</h2>
+    </div>
+    <div class="loc-grid">
+      <div class="hours-card reveal">
+        <h3 style="font-size:1.4rem;margin-bottom:1rem">Opening Hours</h3>
+        <div id="hoursList"></div>
+        <div class="info-block" id="infoBlock"></div>
+      </div>
+      <!-- MAP PLACEHOLDER: replace this whole block with a Google Maps <iframe> embed -->
+      <div class="map reveal" id="mapBlock">
+        <span class="pin">📍</span>
+        <b style="font-family:'Fraunces';font-size:1.3rem" id="mapName"></b>
+        <b id="mapAddr"></b>
+        <small>Replace this block with a Google Maps embed — see the customization notes. <span id="mapParking"></span></small>
+        <a href="#" class="btn btn-primary" id="directionsBtn" style="margin-top:.6rem">Get Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec" id="faq" style="background:#f4ead9">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Good to Know</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" id="footBrand"></div>
+        <p style="font-size:.93rem;max-width:32ch" id="footTag"></p>
+        <div class="socials" id="footSocials"></div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#book">Reservations</a></li>
+          <li><a href="#events">Private Events</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul id="footContact"></ul>
+      </div>
+      <div>
+        <h4>Join the table</h4>
+        <p style="font-size:.93rem">Specials, events &amp; a little love note now and then.</p>
+        <form class="news" id="newsForm">
+          <input type="email" placeholder="Your email" aria-label="Email for newsletter" required />
+          <button type="submit">Join</button>
+        </form>
+        <p id="newsOk" style="display:none;color:var(--gold);margin-top:.6rem;font-size:.88rem">Welcome to the family! 🌿</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span id="footCopy"></span>
+      <span>Locally owned &amp; proudly part of the neighborhood. · <a href="#top">Back to top ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== STICKY MOBILE CTA ===== -->
+<div class="sticky-cta">
+  <a href="#book" class="btn btn-ghost" style="border-color:var(--primary);color:var(--primary)">Reserve</a>
+  <a href="#order" class="btn btn-primary">Order Online</a>
+</div>
+
+<!-- ===================================================================
+     ⭐ THE ONLY FILE-SECTION YOU NEED TO EDIT ⭐
+     Everything on the page is generated from this RESTAURANT object.
+     Change the name, colors, photos, menu, hours, reviews & contact
+     here, and the whole site updates. No other code changes needed.
+     =================================================================== -->
+<script>
+const RESTAURANT = {
+  /* ---------- IDENTITY ---------- */
+  name:    "Luna & Basil",
+  tagline: "Fresh pasta, wood-fired plates, and natural wine — made by hand, served like family.",
+  eyebrow: "Modern Italian Kitchen · Est. 2009",
+  copyright: "© 2026 Luna & Basil. All rights reserved.",
+
+  /* ---------- COLORS (recolor the entire site here) ---------- */
+  colors: {
+    bg:       "#fbf6ee",
+    primary:  "#1f4d3f",
+    primaryD: "#163a2f",
+    accent:   "#c4612b",
+    accentD:  "#a94d1e",
+    gold:     "#c9a24a"
+  },
+
+  /* ---------- IMAGES ----------
+     Tip: paste any photo URL, or leave "" to show an elegant warm
+     gradient block instead (great before real photos arrive). */
+  images: {
+    hero:    "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80",
+    about1:  "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=900&q=80",
+    about2:  "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600&q=80",
+    chef:    "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=900&q=80",
+    special: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=900&q=80",
+    event1:  "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=700&q=80",
+    event2:  "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80"
+  },
+
+  /* ---------- ANNOUNCEMENT BAR ---------- */
+  announcement: "🍷 <b>Wine Wednesdays</b> — half-price bottles all night · Live jazz Fri & Sat from 8pm",
+
+  /* ---------- HERO QUICK-FACTS ---------- */
+  hero: {
+    blurb1: "Fresh pasta made daily, in-house",
+    blurb2: "Perfect for date nights & family dinners"
+  },
+
+  /* ---------- TRUST SIGNALS (the bar under the hero) ---------- */
+  trust: [
+    { ic:"⭐", big:"4.9 / 5", small:"600+ Google reviews" },
+    { ic:"🌿", big:"Locally Sourced", small:"From farms within 40 miles" },
+    { ic:"🏠", big:"Family Owned", small:"Serving the neighborhood since 2009" },
+    { ic:"🍝", big:"Made Fresh Daily", small:"Pasta rolled every morning" }
+  ],
+
+  /* ---------- ABOUT / STORY ---------- */
+  about: {
+    title: "A little corner of Italy on Maple Avenue",
+    body:  "Luna & Basil began with a borrowed pasta roller, a tiny kitchen, and a simple belief: that the best meals are the ones made slowly and shared loudly. Two decades later we're still rolling pasta by hand each morning, still sourcing from the farmers we call friends, and still treating every guest like they've just walked into our home. Whether it's a first date, a 40th birthday, or a quiet Tuesday, there's always a seat — and a story — waiting for you.",
+    sign:  "— Marco & Elena, Owners",
+    stats: [
+      { num:"17", label:"Years on Maple Ave" },
+      { num:"40mi", label:"Max distance to our farms" },
+      { num:"100%", label:"Pasta made in-house" }
+    ]
+  },
+
+  /* ---------- FEATURED / BEST-SELLERS ---------- */
+  featured: [
+    { name:"Tagliatelle al Tartufo", price:"$26", desc:"Hand-cut ribbons, black truffle, aged parmigiano, a whisper of butter.", img:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700&q=80", badges:["popular"] },
+    { name:"Wood-Fired Margherita", price:"$18", desc:"San Marzano, fresh mozzarella di bufala, basil from our window box.", img:"https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=700&q=80", badges:["popular","vegan"] },
+    { name:"Calabrian Chili Rigatoni", price:"$22", desc:"Slow-braised sausage, spicy Calabrian chili, pecorino, mint.", img:"https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=700&q=80", badges:["spicy","new"] }
+  ],
+
+  /* ---------- TODAY'S SPECIAL ---------- */
+  special: {
+    name:  "Osso Buco alla Milanese",
+    desc:  "Veal shank braised four hours in white wine & herbs, over saffron risotto. Only 12 plates tonight.",
+    price: "$34 · while it lasts"
+  },
+
+  /* ---------- FULL MENU ----------
+     Add/remove categories and items freely.
+     badges options: popular · vegan · spicy · gf · new */
+  menu: [
+    { category:"Antipasti", items:[
+      { name:"Burrata & Peaches", price:"$15", desc:"Creamy burrata, grilled peaches, basil oil, sea salt.", badges:["vegan","gf"] },
+      { name:"Arancini", price:"$12", desc:"Crispy saffron rice balls, mozzarella heart, pomodoro.", badges:["popular"] },
+      { name:"Bruschetta Tris", price:"$11", desc:"Three ways: classic tomato, white bean, mushroom.", badges:["vegan"] },
+      { name:"Calamari Fritti", price:"$16", desc:"Lightly fried, lemon aioli, Calabrian honey.", badges:[] }
+    ]},
+    { category:"Fresh Pasta", items:[
+      { name:"Tagliatelle al Tartufo", price:"$26", desc:"Black truffle, aged parmigiano, butter.", badges:["popular"] },
+      { name:"Calabrian Chili Rigatoni", price:"$22", desc:"Braised sausage, chili, pecorino, mint.", badges:["spicy"] },
+      { name:"Cacio e Pepe", price:"$19", desc:"Tonnarelli, pecorino romano, cracked pepper.", badges:["vegan"] },
+      { name:"Lobster Ravioli", price:"$29", desc:"Maine lobster, saffron cream, chive.", badges:["new"] }
+    ]},
+    { category:"Wood-Fired", items:[
+      { name:"Margherita", price:"$18", desc:"San Marzano, bufala mozzarella, basil.", badges:["vegan"] },
+      { name:"Diavola", price:"$21", desc:"Spicy soppressata, chili honey, fior di latte.", badges:["spicy","popular"] },
+      { name:"Branzino al Forno", price:"$31", desc:"Whole sea bass, lemon, fennel, olives.", badges:["gf"] }
+    ]},
+    { category:"Dolci", items:[
+      { name:"Tiramisù", price:"$11", desc:"Espresso-soaked savoiardi, mascarpone, cocoa.", badges:["popular"] },
+      { name:"Affogato", price:"$9", desc:"Vanilla gelato drowned in hot espresso.", badges:["gf"] },
+      { name:"Olive Oil Cake", price:"$10", desc:"Citrus, rosemary, whipped ricotta.", badges:["vegan"] }
+    ]}
+  ],
+
+  /* ---------- GALLERY (photo URLs or "" for gradient block) ---------- */
+  gallery: [
+    { img:"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80", span:"wide" },
+    { img:"https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80", span:"tall" },
+    { img:"https://images.unsplash.com/photo-1592861956120-e524fc739696?w=600&q=80", span:"" },
+    { img:"https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=600&q=80", span:"" },
+    { img:"https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=600&q=80", span:"" },
+    { img:"https://images.unsplash.com/photo-1481833761820-0509d3217039?w=800&q=80", span:"wide" }
+  ],
+
+  /* ---------- REVIEWS ---------- */
+  reviewsRating: "4.9",
+  reviewsCount:  "612 Google reviews",
+  reviews: [
+    { stars:5, text:"The tagliatelle al tartufo is genuinely the best pasta I've had outside of Italy. We drove 45 minutes and would do it again tomorrow.", name:"Priya R.", meta:"Local Guide · 3 weeks ago" },
+    { stars:5, text:"Booked it for our anniversary and they had a handwritten card waiting at the table. That's the kind of place this is.", name:"James & Dana", meta:"5 days ago" },
+    { stars:5, text:"Warm, unpretentious, and every single plate was perfect. Our new family Sunday spot, hands down.", name:"Marisol T.", meta:"2 weeks ago" }
+  ],
+
+  /* ---------- CHEF / OWNER SPOTLIGHT ---------- */
+  chef: {
+    name:  "Chef Elena Moretti",
+    quote: "“Good food doesn't need to shout. It just needs to be honest.”",
+    bio:   "Born in Bologna and trained in the trattorias of Emilia-Romagna, Elena brings a fierce devotion to simplicity. She still tastes every sauce before service and knows most regulars by their orders. For her, a full dining room of laughing strangers is the whole point."
+  },
+
+  /* ---------- RESERVATION PERKS ---------- */
+  bookPerks: [
+    "Instant text confirmation — no waiting on hold",
+    "Window & patio seating available on request",
+    "Parties of 8+? We'll set a special table",
+    "Walk-ins always welcome at the bar"
+  ],
+
+  /* ---------- PRIVATE EVENTS / CATERING ---------- */
+  events: {
+    title: "Your celebration deserves a table this good",
+    body:  "From rehearsal dinners to corporate evenings, our private room and full-service catering bring the Luna & Basil experience to your moment. We handle the details so you can enjoy the night.",
+    list: [
+      { ic:"🥂", title:"Private Dining Room", sub:"Seats up to 40 guests, fully customizable menu" },
+      { ic:"🚚", title:"Off-Site Catering", sub:"Weddings, offices & backyard parties of any size" },
+      { ic:"🎻", title:"Full-Service Events", sub:"Wine pairings, live music & dedicated staff" }
+    ]
+  },
+
+  /* ---------- HOURS (set 'closed:true' for closed days) ---------- */
+  hours: [
+    { day:"Monday",    time:"Closed", closed:true },
+    { day:"Tuesday",   time:"4:00 – 10:00 PM" },
+    { day:"Wednesday", time:"4:00 – 10:00 PM" },
+    { day:"Thursday",  time:"4:00 – 10:00 PM" },
+    { day:"Friday",    time:"4:00 – 11:00 PM" },
+    { day:"Saturday",  time:"4:00 – 11:00 PM" },
+    { day:"Sunday",    time:"4:00 – 9:00 PM" }
+  ],
+
+  /* ---------- CONTACT / LOCATION ---------- */
+  contact: {
+    address: "214 Maple Avenue, Riverton, OR 97045",
+    phone:   "(555) 238-1090",
+    email:   "ciao@lunaandbasil.com",
+    parking: "Free street parking after 6pm + a lot behind the building.",
+    mapsLink:"https://www.google.com/maps/search/?api=1&query=214+Maple+Avenue+Riverton+OR"
+  },
+
+  /* ---------- SOCIAL LINKS (label shows as initial) ---------- */
+  socials: [
+    { label:"Instagram", url:"#" },
+    { label:"Facebook",  url:"#" },
+    { label:"TikTok",    url:"#" }
+  ],
+
+  /* ---------- FAQ ---------- */
+  faq: [
+    { q:"Do you take walk-ins?", a:"Always! We hold our bar and a few tables for walk-ins every night. For weekends, we recommend a reservation to be safe." },
+    { q:"Are you able to handle dietary restrictions?", a:"Absolutely. We offer vegan, vegetarian, and gluten-free options, and our kitchen is happy to adapt most dishes. Just let us know in your reservation notes." },
+    { q:"Is there parking nearby?", a:"Yes — free street parking after 6pm, plus a dedicated lot directly behind the restaurant." },
+    { q:"Can I book the space for a private event?", a:"Our private room seats up to 40 and we cater off-site too. Use the reservation form or call us and we'll plan something memorable." },
+    { q:"Are kids welcome?", a:"Of course. We're a family-owned spot and love family dinners — high chairs and a kids' menu are always available." }
+  ]
+};
+
+/* ===================================================================
+   RENDER ENGINE — you usually won't need to touch anything below here.
+   =================================================================== */
+(function(){
+  const R = RESTAURANT;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s);
+
+  /* apply theme colors from config */
+  const c = R.colors, root = document.documentElement.style;
+  root.setProperty('--bg', c.bg);
+  root.setProperty('--primary', c.primary);
+  root.setProperty('--primary-d', c.primaryD);
+  root.setProperty('--accent', c.accent);
+  root.setProperty('--accent-d', c.accentD);
+  root.setProperty('--gold', c.gold);
+
+  /* helper: photo OR warm gradient fallback (never looks broken) */
+  const FALLBACKS = [
+    'linear-gradient(135deg,#e7d3b8,#c8a06a)',
+    'linear-gradient(135deg,#d9b89a,#a9743f)',
+    'linear-gradient(135deg,#cdd9c5,#6f8c6a)',
+    'linear-gradient(135deg,#e9cbb3,#bb6b3a)'
+  ];
+  let fbi = 0;
+  function bg(url){
+    if(url && url.trim()) return `background-image:linear-gradient(0deg,rgba(0,0,0,.04),rgba(0,0,0,.04)),url('${url}')`;
+    return `background-image:${FALLBACKS[(fbi++) % FALLBACKS.length]}`;
+  }
+  const badgeLabel = { popular:"★ Popular", vegan:"Vegan", spicy:"Spicy", gf:"Gluten-Free", new:"New" };
+  function badges(arr){
+    if(!arr || !arr.length) return '';
+    return `<div class="badges">${arr.map(b=>`<span class="badge badge-${b}">${badgeLabel[b]||b}</span>`).join('')}</div>`;
+  }
+
+  /* identity */
+  document.title = `${R.name} · ${R.eyebrow.split('·')[0].trim()}`;
+  $('#brandNav').innerHTML = R.name.replace('&','<span class="dot">&amp;</span>');
+  $('#footBrand').textContent = R.name;
+  $('#footTag').textContent = R.tagline;
+  $('#footCopy').textContent = R.copyright;
+  $('#announce').innerHTML = R.announcement;
+
+  /* hero */
+  $('#heroEyebrow').textContent = R.eyebrow;
+  $('#heroTitle').textContent = R.name;
+  $('#heroTagline').textContent = R.tagline;
+  $('#heroRating').textContent = R.reviewsRating;
+  $('#heroReviews').textContent = R.reviewsCount;
+  $('#heroBlurb1').textContent = R.hero.blurb1;
+  $('#heroBlurb2').textContent = R.hero.blurb2;
+  if(R.images.hero){
+    $('.hero').style.backgroundImage =
+      `linear-gradient(180deg,rgba(22,20,16,.15) 0%,rgba(22,20,16,.35) 45%,rgba(20,18,14,.82) 100%),url('${R.images.hero}')`;
+  }
+
+  /* trust */
+  $('#trustBar').innerHTML = R.trust.map(t=>
+    `<div class="trust-item"><span class="ic">${t.ic}</span><span><b>${t.big}</b><small>${t.small}</small></span></div>`).join('');
+
+  /* about */
+  $('#aboutTitle').textContent = R.about.title;
+  $('#aboutBody').textContent = R.about.body;
+  $('#aboutSign').textContent = R.about.sign;
+  $('#aboutStats').innerHTML = R.about.stats.map(s=>
+    `<div class="stat"><b>${s.num}</b><small>${s.label}</small></div>`).join('');
+  $('#aboutPhoto1').style.cssText = bg(R.images.about1);
+  $('#aboutPhoto2').style.cssText = bg(R.images.about2);
+
+  /* featured */
+  $('#featuredGrid').innerHTML = R.featured.map(d=>`
+    <article class="dish">
+      <div class="dish-img" style="${bg(d.img)};background-size:cover;background-position:center">
+        ${d.badges&&d.badges[0]?`<span class="badge badge-${d.badges[0]} badge-float">${badgeLabel[d.badges[0]]}</span>`:''}
+      </div>
+      <div class="dish-body">
+        <h3><span>${d.name}</span><span class="price">${d.price}</span></h3>
+        <p>${d.desc}</p>
+        ${badges(d.badges)}
+      </div>
+    </article>`).join('');
+
+  /* today's special */
+  $('#specialImg').style.cssText = bg(R.images.special)+';background-size:cover;background-position:center';
+  $('#specialName').textContent = R.special.name;
+  $('#specialDesc').textContent = R.special.desc;
+  $('#specialPrice').textContent = R.special.price;
+
+  /* full menu w/ category tabs */
+  const tabs = $('#menuTabs'), body = $('#menuBody');
+  tabs.innerHTML = `<button class="menu-tab active" data-i="all">All</button>` +
+    R.menu.map((cat,i)=>`<button class="menu-tab" data-i="${i}">${cat.category}</button>`).join('');
+  function renderMenu(filter){
+    body.innerHTML = R.menu.filter((_,i)=>filter==='all'||filter==i).map(cat=>`
+      <div class="menu-cat reveal in">
+        <h3>${cat.category}</h3>
+        <div class="menu-list">
+          ${cat.items.map(it=>`
+            <div class="menu-item">
+              <div class="row"><span class="name">${it.name}</span><span class="dots"></span><span class="price">${it.price}</span></div>
+              <div class="desc">${it.desc}</div>
+              ${badges(it.badges)}
+            </div>`).join('')}
+        </div>
+      </div>`).join('');
+  }
+  renderMenu('all');
+  tabs.addEventListener('click', e=>{
+    const b = e.target.closest('.menu-tab'); if(!b) return;
+    tabs.querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active'));
+    b.classList.add('active');
+    renderMenu(b.dataset.i==='all'?'all':+b.dataset.i);
+  });
+
+  /* gallery */
+  $('#galleryGrid').innerHTML = R.gallery.map(g=>
+    `<div class="g ${g.span}" style="${bg(g.img)};background-size:cover;background-position:center" role="img" aria-label="${R.name} photo"></div>`).join('');
+
+  /* reviews */
+  $('#reviewGrid').innerHTML = R.reviews.map(rv=>`
+    <article class="review">
+      <div class="stars" aria-label="${rv.stars} out of 5 stars">${'★'.repeat(rv.stars)}</div>
+      <p>“${rv.text}”</p>
+      <div class="who"><span class="av">${rv.name[0]}</span><span><b>${rv.name}</b><small>${rv.meta}</small></span></div>
+    </article>`).join('');
+  $('#googleRating').textContent = R.reviewsRating;
+  $('#googleCount').textContent = R.reviewsCount;
+
+  /* chef */
+  $('#chefImg').style.cssText = bg(R.images.chef)+';background-size:cover;background-position:center';
+  $('#chefName').textContent = R.chef.name;
+  $('#chefQuote').textContent = R.chef.quote;
+  $('#chefBio').textContent = R.chef.bio;
+
+  /* events */
+  $('#eventsTitle').textContent = R.events.title;
+  $('#eventsBody').textContent = R.events.body;
+  $('#eventsList').innerHTML = R.events.list.map(e=>
+    `<div class="e"><span class="ic">${e.ic}</span><span><b>${e.title}</b><small>${e.sub}</small></span></div>`).join('');
+  $('#eventsPhoto1').style.cssText = bg(R.images.event1)+';height:230px';
+  $('#eventsPhoto2').style.cssText = bg(R.images.event2)+';height:230px;margin-top:2rem';
+
+  /* book perks */
+  $('#bookPerks').innerHTML = R.bookPerks.map(p=>`<li><b>✓</b> ${p}</li>`).join('');
+
+  /* hours (highlight today) */
+  const todayIdx = (new Date().getDay()+6)%7; // map Sun=0 → array index (Mon first)
+  $('#hoursList').innerHTML = R.hours.map((h,i)=>`
+    <div class="hours-row ${i===todayIdx?'today':''}">
+      <span>${h.day}${i===todayIdx?' · Today':''}</span>
+      <span>${h.closed?h.time:`${h.time} ${i===todayIdx?'<span class="open">OPEN</span>':''}`}</span>
+    </div>`).join('');
+
+  /* contact info */
+  const ct = R.contact;
+  $('#infoBlock').innerHTML = `
+    <a href="${ct.mapsLink}" target="_blank" rel="noopener"><span class="ic">📍</span>${ct.address}</a>
+    <a href="tel:${ct.phone.replace(/[^0-9+]/g,'')}"><span class="ic">📞</span>${ct.phone}</a>
+    <a href="mailto:${ct.email}"><span class="ic">✉️</span>${ct.email}</a>
+    <div style="display:flex;gap:.7rem"><span class="ic">🅿️</span><span style="color:var(--ink-soft);font-size:.9rem">${ct.parking}</span></div>`;
+  $('#mapName').textContent = R.name;
+  $('#mapAddr').textContent = ct.address;
+  $('#mapParking').textContent = ct.parking;
+  $('#directionsBtn').href = ct.mapsLink;
+  $('#directionsBtn').target = '_blank';
+
+  /* footer contact + socials */
+  $('#footContact').innerHTML = `
+    <li><a href="${ct.mapsLink}" target="_blank" rel="noopener">${ct.address}</a></li>
+    <li><a href="tel:${ct.phone.replace(/[^0-9+]/g,'')}">${ct.phone}</a></li>
+    <li><a href="mailto:${ct.email}">${ct.email}</a></li>`;
+  $('#footSocials').innerHTML = R.socials.map(s=>
+    `<a href="${s.url}" aria-label="${s.label}" title="${s.label}">${s.label[0]}</a>`).join('');
+
+  /* FAQ accordion */
+  $('#faqList').innerHTML = R.faq.map(f=>`
+    <div class="faq">
+      <button aria-expanded="false">${f.q}<span class="plus">+</span></button>
+      <div class="ans"><p>${f.a}</p></div>
+    </div>`).join('');
+  $('#faqList').addEventListener('click', e=>{
+    const btn = e.target.closest('button'); if(!btn) return;
+    const item = btn.parentElement, ans = item.querySelector('.ans');
+    const open = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    ans.style.maxHeight = open ? ans.scrollHeight+'px' : 0;
+  });
+
+  /* reservation form: fill time + party selects */
+  const timeSel = $('#rtime'), partySel = $('#rparty');
+  ['5:00 PM','5:30 PM','6:00 PM','6:30 PM','7:00 PM','7:30 PM','8:00 PM','8:30 PM','9:00 PM']
+    .forEach(t=>timeSel.add(new Option(t,t)));
+  for(let i=1;i<=10;i++) partySel.add(new Option(i+(i===1?' guest':' guests')+(i===10?'+':''), i));
+  partySel.selectedIndex = 1;
+  $('#rdate').min = new Date().toISOString().split('T')[0];
+
+  /* form submit (demo — wire to your booking provider / email here) */
+  $('#resForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    if(!e.target.checkValidity()){ e.target.reportValidity(); return; }
+    e.target.querySelectorAll('.field, button[type=submit], .form-note').forEach(el=>el.style.display='none');
+    $('#resOk').style.display='block';
+    $('#resOk').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  $('#newsForm').addEventListener('submit', e=>{
+    e.preventDefault(); e.target.reset(); $('#newsOk').style.display='block';
+  });
+
+  /* sticky header on scroll */
+  const nav = $('#nav');
+  const onScroll = ()=> nav.classList.toggle('scrolled', window.scrollY>40);
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* mobile drawer */
+  const drawer = $('#drawer'), burger = $('#burger');
+  const toggleDrawer = open=>{
+    drawer.classList.toggle('open', open);
+    drawer.setAttribute('aria-hidden', !open);
+    burger.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  burger.addEventListener('click', ()=>toggleDrawer(true));
+  $('#drawerClose').addEventListener('click', ()=>toggleDrawer(false));
+  drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>toggleDrawer(false)));
+
+  /* scroll-reveal entrance animations */
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
